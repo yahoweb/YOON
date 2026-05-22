@@ -1,0 +1,105 @@
+/* 뒤로가기 링크 */
+.proj-back{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);text-decoration:none;padding:20px 48px;width:100%;border-bottom:1px solid var(--light-gray);transition:color .2s;}
+.proj-back:hover{color:var(--black);}
+.proj-back-arrow{transition:transform .2s var(--ease);}
+.proj-back:hover .proj-back-arrow{transform:translateX(-4px);}
+
+/* 프로젝트 히어로 섹션 */
+.proj-hero{min-height:100vh;padding:calc(var(--nav-h) + 60px) 48px 64px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid var(--light-gray);}
+.proj-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:40px;}
+.proj-title{font-family:var(--font-display);font-size:clamp(80px,14vw,180px);font-weight:300;line-height:.85;letter-spacing:-.03em;flex:1;display:flex;align-items:center;}
+.proj-title em{font-style:italic;color:var(--accent);}
+.proj-hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px;}
+.proj-tagline{font-family:var(--font-display);font-size:clamp(18px,2.2vw,28px);font-weight:300;line-height:1.5;max-width:520px;color:var(--gray);}
+.proj-meta{display:flex;gap:48px;flex-shrink:0;}
+.proj-meta-item{display:flex;flex-direction:column;gap:8px;text-align:right;}
+.proj-meta-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);}
+.proj-meta-value{font-family:var(--font-display);font-size:16px;font-weight:300;}
+
+/* 메타 정보 바 — Client / Scope / Tools / Status */
+.proj-info-bar{display:flex;border-bottom:1px solid var(--light-gray);}
+.proj-info-cell{flex:1;padding:24px 48px;border-right:1px solid var(--light-gray);display:flex;flex-direction:column;gap:10px;}
+.proj-info-cell:last-child{border-right:none;}
+.proj-info-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);}
+.proj-info-value{font-family:var(--font-display);font-size:17px;font-weight:300;}
+
+/* 이미지 레이아웃 — 전체 폭 블록, 2단·3단 그리드 */
+.proj-block{width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.proj-block-lg{height:85vh;}
+.proj-block-md{height:60vh;}
+.proj-block-sm{height:42vh;}
+.proj-block-label{font-family:var(--font-display);font-size:clamp(40px,8vw,120px);font-weight:300;color:rgba(255,255,255,.08);letter-spacing:.3em;user-select:none;pointer-events:none;}
+.proj-cover{display:block;width:100%;height:90vh;object-fit:cover;object-position:center;}
+.proj-img{display:block;max-width:min(100%,1200px);max-height:80vh;width:auto;height:auto;margin:0 auto;}
+/* 그리드 내부 이미지는 .proj-row-2>img / .proj-row-3>img 셀렉터로 직접 스타일 적용 */
+.proj-row-2>img,.proj-row-3>img{display:block;width:100%;height:50vw;object-fit:contain;background:var(--white);}
+.proj-row-2{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.proj-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;}
+
+/* 텍스트 블록 — 좌: 라벨(sticky), 우: 본문 */
+.proj-text{padding:100px 48px;display:grid;grid-template-columns:200px 1fr;gap:80px;border-bottom:1px solid var(--light-gray);align-items:start;}
+.proj-text-heading{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);position:sticky;top:calc(var(--nav-h) + 24px);}
+.proj-text-body{font-family:var(--font-display);font-size:clamp(18px,1.8vw,24px);font-weight:300;line-height:1.75;color:var(--black);}
+.proj-text-body p+p{margin-top:1.4em;}
+
+/* 다음 프로젝트 링크 */
+.proj-next{display:flex;align-items:center;justify-content:space-between;padding:64px 48px;text-decoration:none;color:var(--black);border-top:1px solid var(--light-gray);transition:opacity .2s;}
+.proj-next:hover{opacity:.5;}
+.proj-next:hover .proj-next-arrow{transform:translate(8px,-8px);}
+.proj-next-left{display:flex;flex-direction:column;gap:14px;}
+.proj-next-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);}
+.proj-next-title{font-family:var(--font-display);font-size:clamp(36px,5vw,72px);font-weight:300;line-height:1;}
+.proj-next-arrow{font-size:36px;color:var(--gray);transition:transform .3s var(--ease);}
+.proj-next--upcoming{cursor:default;pointer-events:none;}
+.proj-next--upcoming:hover{opacity:1;}
+
+/* HV.Inc — 라이브 웹사이트 섹션 */
+.proj-web-section{padding:100px 48px;border-bottom:1px solid var(--light-gray);display:grid;grid-template-columns:200px 1fr;gap:80px;align-items:start;}
+.proj-web-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);position:sticky;top:calc(var(--nav-h) + 24px);}
+.proj-web-content{display:flex;flex-direction:column;gap:32px;}
+.proj-web-frame{width:100%;aspect-ratio:16/9;border:1px solid var(--light-gray);background:#0a0a0a;overflow:hidden;}
+.proj-web-frame iframe{width:100%;height:100%;border:none;display:block;}
+.proj-web-link{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--black);text-decoration:none;border-bottom:1px solid var(--black);padding-bottom:2px;width:fit-content;transition:opacity .2s;}
+.proj-web-link:hover{opacity:.5;}
+
+/* 로고 디스플레이 그리드 — 2-cell 컬러 패널 */
+.proj-logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.proj-logo-cell{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:48px;}
+.proj-logo-cell img{max-width:85%;max-height:85%;width:auto;height:auto;display:block;}
+
+/* 문서/가이드라인 미리보기 섹션 */
+.proj-doc-section{padding:100px 48px;border-bottom:1px solid var(--light-gray);display:flex;flex-direction:column;gap:64px;}
+.proj-doc-head{display:grid;grid-template-columns:200px 1fr auto;gap:80px;align-items:start;}
+.proj-doc-desc{font-family:var(--font-display);font-size:clamp(18px,1.8vw,24px);font-weight:300;line-height:1.6;color:var(--gray);max-width:560px;}
+.proj-doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.proj-doc-grid img{width:100%;height:auto;display:block;border:1px solid var(--light-gray);background:var(--white);}
+
+/* Coming Soon 섹션 — 개발 중 프로젝트 플레이스홀더 */
+.proj-soon{min-height:calc(100vh - var(--nav-h) - 32px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:calc(var(--nav-h) + 60px) 48px 80px;border-bottom:1px solid var(--light-gray);gap:48px;}
+.proj-soon-num{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);}
+.proj-soon-title{font-family:var(--font-display);font-size:clamp(80px,14vw,180px);font-weight:300;line-height:.85;letter-spacing:-.03em;}
+.proj-soon-title em{font-style:italic;color:var(--gray);}
+.proj-soon-status{display:flex;align-items:center;gap:16px;}
+/* 깜빡이는 점 — 개발 중 상태 표시 */
+.proj-soon-dot{width:8px;height:8px;border-radius:50%;background:var(--gray);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.proj-soon-status-text{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);}
+.proj-soon-desc{font-family:var(--font-display);font-size:clamp(18px,2vw,26px);font-weight:300;line-height:1.6;max-width:560px;color:var(--gray);}
+
+/* 반응형 */
+@media(max-width:900px){
+  .proj-row-2,.proj-row-3{grid-template-columns:1fr;}
+  .proj-row-2>img,.proj-row-3>img{height:80vw;}
+  .proj-text{grid-template-columns:1fr;gap:28px;} .proj-text-heading{position:static;} .proj-meta{gap:28px;}
+  .proj-web-section{grid-template-columns:1fr;gap:28px;} .proj-web-label{position:static;}
+  .proj-doc-head{grid-template-columns:1fr;gap:24px;}
+  .proj-doc-grid{grid-template-columns:repeat(2,1fr);}
+  .proj-logo-cell{padding:32px;}
+}
+@media(max-width:640px){
+  .proj-back{padding:16px 24px;} .proj-hero{padding:calc(var(--nav-h) + 32px) 24px 48px;}
+  .proj-hero-foot{flex-direction:column;align-items:flex-start;} .proj-info-cell{padding:18px 24px;}
+  .proj-info-bar{flex-wrap:wrap;} .proj-info-cell{min-width:50%;} .proj-text{padding:60px 24px;}
+  .proj-next{padding:48px 24px;} .proj-img{max-height:70vh;} .proj-row-2>img,.proj-row-3>img{height:90vw;}
+  .proj-web-section{padding:60px 24px;}
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOON — Brand Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- 언어 flash 방지 — JS 실행 전 저장된 언어를 즉시 적용 -->
+  <script>if(localStorage.getItem('lang')==='kor')document.documentElement.classList.add('kor');</script>
+</head>
+<body>
+
+<!-- 커스텀 커서 — dot(즉시) + ring(JS lerp 지연) -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<!-- "View ↗" 커서 필 — Works 행 hover 시 표시, JS로 위치 제어 -->
+<div class="view-cursor" id="viewCursor">View ↗</div>
+
+<!-- 고정 네비게이션 -->
+<nav>
+  <a href="#" class="nav-logo">YOON</a>
+  <ul class="nav-links">
+    <li><a href="#works">Works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- 언어 전환 버튼 — JS setLang()으로 html.kor 클래스 토글 -->
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="eng">Eng</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" data-lang="kor">Kor</button>
+  </div>
+</nav>
+
+<!-- 하단 마퀴 바 — 콘텐츠를 2배 복사해 무한 루프 -->
+<div class="marquee-bar"><div class="marquee-track">
+  <span>YOON</span><span class="sep">·</span><span>Brand Designer</span><span class="sep">·</span><span>Visual Identity</span><span class="sep">·</span><span>Typography</span><span class="sep">·</span><span>Editorial</span><span class="sep">·</span><span>Packaging</span><span class="sep">·</span><span>YOON</span><span class="sep">·</span><span>Brand Designer</span><span class="sep">·</span><span>Visual Identity</span><span class="sep">·</span><span class="sep">·</span><span>Editorial</span><span class="sep">·</span><span>Packaging</span><span class="sep">·</span>
+</div></div>
+
+<!-- 히어로 섹션 -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">
+      <span class="en">Brand Designer · Visual Identity</span>
+      <span class="ko">브랜드 디자이너 · 비주얼 아이덴티티</span>
+    </p>
+    <h1 class="hero-initials">YO<br><em>ON</em>.</h1>
+    <!-- 설명 -->
+    <p class="hero-desc">
+      <span class="en">I build visual systems that connect people, culture, and ideas translating stories into strategic brand languages that shape perception.</span>
+      <span class="ko">사람, 문화, 아이디어를 연결하는 비주얼 시스템을 만듭니다. 이야기를 브랜드 언어로 번역해 인식을 형성합니다.</span>
+    </p>
+  </div>
+  <div class="hero-right">
+    <a href="mailto:yoonisign@gmail.com" class="hero-email">yoonisign@gmail.com</a>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+  </div>
+</section>
+
+<!-- Works 섹션 — 각 행은 JS로 sticky top 값이 계산됨 -->
+<section id="works">
+  <div class="section-label">
+    <span class="en">Selected Works</span>
+    <span class="ko">프로젝트/span>
+  </div>
+  <div class="stack-blocks">
+
+    <a class="stack-row" href="cannes.html">
+      <span class="stack-num">01</span>
+      <span class="stack-name">Cannes</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Film festival rebrand — cultural bridge through cinema</span>
+        <span class="ko">영화제 리브랜딩 — 시네마를 통한 문화와 사람의 연결고리</span>
+      </span>
+      <span class="stack-type">Branding</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-cannes"><span class="stack-img-label">CANNES</span></div>
+
+    <a class="stack-row" href="tatox.html">
+      <span class="stack-num">02</span>
+      <span class="stack-name">Tatox</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Reframing tattoo culture from stigma to identity</span>
+        <span class="ko"> 하나의 정체성으로 — 타투 문화의 재정의</span>
+      </span>
+      <span class="stack-type">Campaign</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-tatox"><span class="stack-img-label">TATOX</span></div>
+
+    <a class="stack-row" href="hvinc.html">
+      <span class="stack-num">03</span>
+      <span class="stack-name">HV.Inc</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Online hate as a contagious social virus</span>
+        <span class="ko">전염성 사회적 바이러스로서의 온라인 혐오</span>
+      </span>
+      <span class="stack-type">Branding · Web</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-hvinc"><span class="stack-img-label">HV.INC</span></div>
+
+    <a class="stack-row" href="oldboy.html">
+      <span class="stack-num">04</span>
+      <span class="stack-name">Oldboy</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Translating film into a script-based publication</span>
+        <span class="ko">영화와 대본집의 연결</span>
+      </span>
+      <span class="stack-type">Editorial</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-oldboy"><span class="stack-img-label">OLDBOY</span></div>
+
+    <a class="stack-row" href="interview.html">
+      <span class="stack-num">05</span>
+      <span class="stack-name">Everyday Practice</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Editorial publication built from an interview with the studio 일상의 실천</span>
+        <span class="ko">스튜디오 일상의 실천과의 인터뷰를 바탕으로 만든 에디토리얼 출판물</span>
+      </span>
+      <span class="stack-type">Magazine · Interview</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-interview"><span class="stack-img-label">EVERYDAY PRACTICE</span></div>
+
+    <a class="stack-row" href="Toler8.html">
+      <span class="stack-num">06</span>
+      <span class="stack-name">Toler8</span>
+      <!-- 설명 -->
+      <span class="stack-desc">
+        <span class="en">Awareness campaign reframing Exposure Therapy for teen anxiety</span>
+        <span class="ko">청소년 불안의 노출 치료를 재구성한 인식 개선 캠페인</span>
+      </span>
+      <span class="stack-type">Brand · Campaign</span>
+      <span class="stack-arrow">↗</span>
+    </a>
+    <div class="stack-image stack-toler8"><span class="stack-img-label">TOLER8</span></div>
+
+  </div>
+</section>
+
+<!-- About 섹션 — .reveal은 JS IntersectionObserver로 fadeUp 애니메이션 트리거 -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="section-label">
+      <span class="en">About</span>
+      <span class="ko">소개</span>
+    </div>
+    <!-- 설명 -->
+    <h2 class="about-big">
+      <span class="en">Design as a<br><em>bridge</em> between<br>culture &amp; ideas.</span>
+      <span class="ko">문화와 아이디어를<br><em>잇는</em><br>디자인.</span>
+    </h2>
+    <!-- 설명 -->
+    <p class="about-body">
+      <span class="en">Born in Korea, studying at RISD. I design brand identities and visual systems combining typography, narrative thinking, and cultural perspective to build work that connects.</span>
+      <span class="ko">한국에서 자라나, RISD 재학 중. 타이포그래피, 내러티브 사고, 문화적 시각을 결합해 브랜드 아이덴티티와 비주얼 시스템을 디자인합니다.</span>
+    </p>
+    <a href="assets/gyuho-yoon-cv.pdf" download class="cv-download" id="cvDownload" data-cv-eng="assets/gyuho-yoon-cv.pdf" data-cv-kor="assets/%EC%9D%B4%EB%A0%A5%EC%84%9C_%EC%9C%A4%EA%B7%9C%ED%98%B8.pdf">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v7M3 5.5l3 3 3-3M1 10h10"/></svg>
+      <span class="en">Download CV</span>
+      <span class="ko">CV 다운로드</span>
+    </a>
+    <div class="skills-grid">
+      <span class="skill-tag">Brand Identity</span><span class="skill-tag">Typography</span><span class="skill-tag">Editorial</span><span class="skill-tag">Packaging</span><span class="skill-tag">Figma</span><span class="skill-tag">Visual Systems</span><span class="skill-tag">Photoshop</span><span class="skill-tag">Illustrator</span><span class="skill-tag">After Effects</span><span class="skill-tag">InDesign</span><span class="skill-tag">HTML · CSS · JS</span>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <div class="section-label">
+      <span class="en">Info</span>
+      <span class="ko">정보</span>
+    </div>
+    <ul class="about-facts">
+      <li>
+        <span class="fact-label"><span class="en">Education</span><span class="ko">학력</span></span>
+        <span class="fact-value">RISD · UAL</span>
+      </li>
+      <li>
+        <span class="fact-label"><span class="en">Based</span><span class="ko">위치</span></span>
+        <span class="fact-value">Providence, RI</span>
+      </li>
+      <li>
+        <span class="fact-label"><span class="en">Available</span><span class="ko">상태</span></span>
+        <span class="fact-value"><span class="en">Open to work</span><span class="ko">협업 가능</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact 섹션 -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">
+    <span class="en">Let's work together</span>
+    <span class="ko">함께 만들어요</span>
+  </div>
+  <!-- 설명 -->
+  <h2 class="contact-big reveal">
+    <span class="en">Let's<br><em>create</em><br>together.</span>
+    <span class="ko">함께<br><em>만들어요.</em></span>
+  </h2>
+  <a href="mailto:yoonisign@gmail.com" class="contact-email-link reveal">yoonisign@gmail.com</a>
+  <div class="contact-links reveal">
+    <a href="mailto:yoonisign@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/gyuho-yoon-520473291" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© <span id="year"></span> YOON</span>
+  <span class="footer-copy">Brand Designer · RISD</span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

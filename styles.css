@@ -1,0 +1,134 @@
+/* 전역 CSS 변수 — 컬러, 폰트, 트랜지션 */
+:root{--white:#f5f4f0;--black:#0e0e0d;--gray:#9a9a96;--light-gray:#e8e7e3;--accent:#C4956A;--font-display:'Cormorant Garamond',serif;--font-mono:'DM Mono',monospace;--nav-h:64px;--ease:cubic-bezier(0.25,0.46,0.45,0.94);}
+
+/* 기본 리셋 */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--black);font-family:var(--font-mono);font-size:13px;line-height:1.6;overflow-x:hidden;cursor:none;}
+
+/* 커스텀 커서 — dot은 즉시, ring은 JS lerp으로 부드럽게 따라옴 */
+.cursor-dot{position:fixed;width:6px;height:6px;background:var(--black);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--black);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s var(--ease);opacity:.5;}
+/* 링크/버튼 hover 시 dot이 블로브로 확장되고 ring은 숨겨짐 */
+body.cursor-hover .cursor-dot{width:48px;height:48px;opacity:.08;}
+body.cursor-hover .cursor-ring{opacity:0;}
+
+/* 고정 네비게이션 — 스크롤 40px 이상 시 하단 보더 표시 */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 48px;z-index:100;background:var(--white);border-bottom:1px solid transparent;transition:border-color .3s;}
+nav.scrolled{border-bottom-color:var(--light-gray);}
+.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-weight:400;letter-spacing:.12em;text-decoration:none;color:var(--black);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--black);}
+
+/* 하단 마퀴 바 — 무한 루프 슬라이딩 텍스트 */
+.marquee-bar{position:fixed;bottom:0;left:0;right:0;height:32px;border-top:1px solid var(--light-gray);overflow:hidden;z-index:100;background:var(--white);display:flex;align-items:center;}
+.marquee-track{display:flex;animation:marquee 28s linear infinite;width:max-content;white-space:nowrap;}
+.marquee-track span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);padding:0 32px;}
+.marquee-track span.sep{color:var(--light-gray);padding:0;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 히어로 섹션 */
+#hero{min-height:100vh;padding:calc(var(--nav-h) + 80px) 48px 120px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:40px;}
+.hero-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:20px;white-space:nowrap;opacity:0;animation:fadeUp 1s .4s var(--ease) forwards;}
+.hero-initials{font-family:var(--font-display);font-size:clamp(100px,18vw,220px);font-weight:300;line-height:.85;letter-spacing:-.03em;margin-bottom:48px;opacity:0;transform:translateY(40px);animation:fadeUp 1.2s .1s var(--ease) forwards;}
+.hero-initials em{font-style:italic;color:var(--accent);}
+.hero-desc{font-family:var(--font-display);font-size:clamp(18px,2.2vw,26px);font-weight:300;line-height:1.5;max-width:480px;opacity:0;animation:fadeUp 1s .6s var(--ease) forwards;}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:40px;padding-bottom:8px;opacity:0;animation:fadeUp 1s .8s var(--ease) forwards;}
+.hero-email{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s;}
+.hero-email:hover{color:var(--black);}
+.hero-scroll{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.hero-scroll span{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);writing-mode:vertical-rl;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);opacity:.6;animation:scrollPulse 2.5s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.2}50%{opacity:.05}}
+
+/* 공통 섹션 스타일 */
+section{padding:120px 48px;}
+.section-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:64px;display:flex;align-items:center;gap:16px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--light-gray);}
+
+/* Works 섹션 — 스택 행 레이아웃, 각 행은 JS로 top 값이 계산되어 sticky 적층 */
+#works{border-top:1px solid var(--light-gray);padding:64px 0 0;}
+#works .section-label{padding:0 48px;margin-bottom:32px;}
+.stack-blocks{border-top:1px solid var(--light-gray);}
+.stack-row{display:grid;grid-template-columns:56px 1fr 300px 140px 24px;align-items:center;padding:14px 48px;position:sticky;background:var(--white);border-bottom:1px solid var(--light-gray);z-index:10;text-decoration:none;color:var(--black);transition:opacity .2s;}
+.stack-row:hover{opacity:.6;}
+.stack-row:hover .stack-arrow{transform:translate(4px,-4px);}
+.stack-row--upcoming{cursor:default;pointer-events:none;}
+.stack-row--upcoming:hover{opacity:1;}
+.stack-row--upcoming .stack-arrow{visibility:hidden;}
+.stack-row--upcoming:hover .stack-arrow{transform:none;}
+.stack-num{font-size:10px;letter-spacing:.12em;color:var(--accent);}
+.stack-name{font-family:var(--font-display);font-size:clamp(20px,2.5vw,34px);font-weight:300;}
+.stack-desc{font-size:11px;color:var(--gray);line-height:1.5;padding-right:24px;}
+.stack-type{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-align:right;}
+.stack-arrow{font-size:16px;color:var(--gray);justify-self:end;transition:transform .3s var(--ease);}
+.stack-image{width:100%;height:85vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background-size:cover;background-position:center;filter:brightness(0.82);transition:filter .6s var(--ease);}
+.stack-row:hover+.stack-image{filter:brightness(1.0);}
+.stack-img-label{font-family:var(--font-display);font-size:clamp(48px,7vw,110px);font-weight:300;color:rgba(255,255,255,.1);letter-spacing:.25em;user-select:none;pointer-events:none;}
+/* 각 프로젝트 커버 배경 이미지 */
+.stack-cannes{background-color:#1b0b0c;background-image:url('assets/cannes/001.jpg');}
+.stack-tatox{background-color:#7E7BA7;background-image:url('assets/tatox/01.jpg');}
+.stack-hvinc{background-color:#060707;background-image:url('assets/hv-inc/01.jpg');}
+.stack-oldboy{background-color:#ad2424;background-image:url('assets/oldboy/01.jpg');}
+.stack-interview{background-color:#cfd4d2;background-image:url('assets/everyday%20pratice/window.jpg');}
+.stack-toler8{background-color:#06AC78;background-image:url('assets/Toler8/mock1.jpg');}
+
+/* "View ↗" 커서 필 — Works 행 hover 시 마우스를 따라다니는 뱃지 */
+.view-cursor{position:fixed;background:var(--accent);color:var(--white);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;padding:8px 18px;border-radius:20px;pointer-events:none;z-index:300;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s var(--ease);white-space:nowrap;}
+.view-cursor.visible{opacity:1;}
+
+/* About 섹션 */
+#about{border-top:1px solid var(--light-gray);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-big{font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);font-weight:300;line-height:1.3;letter-spacing:-.01em;margin-bottom:32px;}
+.about-big em{font-style:italic;color:var(--accent);}
+.about-body{font-size:13px;color:var(--gray);line-height:1.85;max-width:400px;margin-bottom:40px;}
+.cv-download{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--black);text-decoration:none;border:1px solid var(--black);padding:12px 24px;transition:all .25s var(--ease);}
+.cv-download:hover{background:var(--accent);color:var(--white);border-color:var(--accent);}
+.cv-download svg{width:12px;height:12px;flex-shrink:0;}
+.skills-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;}
+.skill-tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:6px 13px;border:1px solid var(--light-gray);color:var(--gray);transition:all .2s;}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);}
+.about-facts{list-style:none;}
+.about-facts li{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--light-gray);}
+.about-facts li:first-child{border-top:1px solid var(--light-gray);}
+.fact-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);}
+.fact-value{font-family:var(--font-display);font-size:17px;font-weight:300;text-align:right;}
+
+/* Contact 섹션 */
+#contact{border-top:1px solid var(--light-gray);text-align:center;padding:160px 48px 140px;}
+.contact-big{font-family:var(--font-display);font-size:clamp(48px,10vw,130px);font-weight:300;line-height:.9;letter-spacing:-.03em;margin-bottom:60px;}
+.contact-big em{font-style:italic;color:var(--accent);}
+.contact-email-link{display:inline-block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--black);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:4px;transition:opacity .2s;}
+.contact-email-link:hover{opacity:.5;}
+.contact-links{display:flex;justify-content:center;gap:40px;margin-top:60px;}
+.contact-links a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s;}
+.contact-links a:hover{color:var(--black);}
+
+/* 푸터 */
+footer{border-top:1px solid var(--light-gray);padding:24px 48px 56px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:10px;letter-spacing:.15em;color:var(--gray);}
+
+/* 페이지 진입 애니메이션 */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+/* 스크롤 reveal — JS IntersectionObserver가 .visible 클래스 추가 시 발동 */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* 반응형 */
+@media(max-width:900px){.stack-row{grid-template-columns:48px 1fr 130px 20px;}.stack-desc{display:none;}}
+@media(max-width:640px){
+  nav{padding:0 24px;} #hero{grid-template-columns:1fr;padding:120px 24px 100px;} .hero-right{align-items:flex-start;}
+  section{padding:80px 24px;} #about{grid-template-columns:1fr;gap:48px;} #works .section-label{padding:0 24px;}
+  .stack-row{grid-template-columns:40px 1fr 20px;padding:16px 24px;} .stack-type{display:none;} .stack-image{height:55vw;}
+  footer{padding:20px 24px 48px;flex-direction:column;gap:8px;text-align:center;}
+}
+
+/* 언어 전환 버튼 */
+.lang-switch{display:flex;align-items:center;gap:7px;}
+.lang-btn{background:none;border:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);cursor:pointer;padding:0;transition:color .2s;}
+.lang-btn.active,.lang-btn:hover{color:var(--black);}
+.lang-sep{font-size:10px;color:var(--light-gray);}
+/* 활성 언어에 따라 .en / .ko 요소를 토글 */
+html:not(.kor) .ko{display:none;}
+html.kor .en{display:none;}
